@@ -113,7 +113,7 @@ export const bitbucket = (projects: string, token: string): Server => {
         },
     })
 
-    return { [Symbol.asyncDispose]: async () => { await server.stop(true) }, pulls, url: server.url.origin }
+    return { [Symbol.asyncDispose]: async (): Promise<void> => { await server.stop(true) }, pulls, url: server.url.origin }
 }
 
 /**
@@ -167,7 +167,7 @@ export const bitbucketCloud = (projects: string, token: string): Server => {
         },
     })
 
-    return { [Symbol.asyncDispose]: async () => { await server.stop(true) }, pulls, url: server.url.origin }
+    return { [Symbol.asyncDispose]: async (): Promise<void> => { await server.stop(true) }, pulls, url: server.url.origin }
 }
 
 /**
@@ -215,7 +215,7 @@ export const gitea = (projects: string, token: string): Server => {
         },
     })
 
-    return { [Symbol.asyncDispose]: async () => { await server.stop(true) }, pulls, url: server.url.origin }
+    return { [Symbol.asyncDispose]: async (): Promise<void> => { await server.stop(true) }, pulls, url: server.url.origin }
 }
 
 /**
@@ -261,7 +261,7 @@ export const github = (projects: string, token: string): Server => {
         },
     })
 
-    return { [Symbol.asyncDispose]: async () => { await server.stop(true) }, pulls, url: server.url.origin }
+    return { [Symbol.asyncDispose]: async (): Promise<void> => { await server.stop(true) }, pulls, url: server.url.origin }
 }
 
 /**
@@ -312,5 +312,5 @@ export const gitlab = (projects: string, token: string): Server => {
         },
     })
 
-    return { [Symbol.asyncDispose]: async () => { await server.stop(true) }, pulls, url: server.url.origin }
+    return { [Symbol.asyncDispose]: async (): Promise<void> => { await server.stop(true) }, pulls, url: server.url.origin }
 }

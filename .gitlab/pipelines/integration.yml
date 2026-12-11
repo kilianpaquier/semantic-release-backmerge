@@ -5,13 +5,13 @@ include:
 
   # pre-commit template
   # https://gitlab.com/to-be-continuous/pre-commit
-  - remote: https://gitlab.com/to-be-continuous/pre-commit/-/raw/50e22ece81358c673c8d33b79185d5563bdc1d39/templates/gitlab-ci-pre-commit.yml # 1.8.0
+  - remote: https://gitlab.com/to-be-continuous/pre-commit/-/raw/6e510fb683c26b6ffd8d089e34e08b2f95a901ff/templates/gitlab-ci-pre-commit.yml # 1.8.1
     inputs:
       pre-commit-file: .pre-commit-config.yaml
 
   # Node.js template
   # https://gitlab.com/to-be-continuous/node
-  - remote: https://gitlab.com/to-be-continuous/node/-/raw/613fea51d330d29b286fc7634a0ebb621a532279/templates/gitlab-ci-node.yml # 5.5.0
+  - remote: https://gitlab.com/to-be-continuous/node/-/raw/2a9a652f5c8c71d8e5cf0b132b8bdeeba2414502/templates/gitlab-ci-node.yml # 5.5.1
     inputs:
       build-dir: $BUILD_DIR
       build-disabled: false
@@ -21,13 +21,17 @@ include:
       project-dir: .
       publish-enabled: false
 
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
+
 node-audit:
   needs: []
   allow_failure: true
 
 node-build:
   needs:
-    - semantic-release-info
+    - version
 
 node-lint:
   needs: []
